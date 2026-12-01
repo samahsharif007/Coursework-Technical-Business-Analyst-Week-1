@@ -1,0 +1,3 @@
+Legacy Trust manages over 100,000 delinquent accounts using a 20-year-old database, spreadsheets and email across 50+ representatives. This fragmented process may be creating inefficiencies in follow-ups, account updates and workload management, which need validating through tracker data and stakeholder interviews.
+
+The initiative aims to identify which recovery journeys are suitable for automation and whether a Phase 1 solution can deliver measurable operational improvements and positive ROI within 12 months.
