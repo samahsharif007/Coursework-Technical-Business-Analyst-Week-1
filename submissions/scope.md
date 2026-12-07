@@ -9,12 +9,11 @@ Reinforcement	High risk – without ongoing support, representatives may return 
 ## Phase 1 Scope
 
 In scope:
-Priority JTBD Phase 1 capability Scope decision
-
-Unified Customer Record Basic unified customer view showing contact history, previous actions and account information. Include
-Reliable Activity Data Standard account statuses, mandatory fields and consistent data definitions. Include – highest priority
-Callback Enforcement & Escalation Record callback dates, assign ownership, send reminders and flag overdue callbacks. Include
-Self-Service Resolution Full customer portal showing balances and payment options. Exclude from Phase 1; investigate and design for a later phase.
+Priority JTBD	Phase 1 capability	Scope decision
+1. Unified Customer Record	Basic unified customer view showing contact history, previous actions and account information.	Include
+2. Reliable Activity Data	Standard account statuses, mandatory fields and consistent data definitions.	Include – highest priority
+3. Callback Enforcement & Escalation	Record callback dates, assign ownership, send reminders and flag overdue callbacks.	Include
+4. Management Visibility & Performance Monitoring	Basic management dashboard showing overdue callbacks, callbacks completed on time, missing account information and use of standardised statuses.	Include
 
 Out of scope:
 Exclusions from Phase 1 Excluded capability Reason for exclusion Automated specialist or high-risk case routing Vulnerable customers and complex cases need carefully agreed handling rules. Automating these decisions before compliance approval could create customer harm or compliance risks. Full customer self-service portal Requires customer usability testing, reliable balance information, payment integration and compliance approval. These dependencies make it too large for the initial phase. Automated payment collection or payment-plan decisions Financial and compliance risks need further assessment. Phase 1 should not make automated decisions about a customer's ability to pay. Full replacement of legacy systems High cost and complexity. Phase 1 should work with existing systems where possible rather than attempting a major technology replacement. Automated duplicate-contact prevention The duplicate-check flag does not prove that duplicate contact has occurred. Actual repeat-contact patterns need validating before building automated prevention rules.
@@ -42,3 +41,13 @@ This scope prioritises the strongest initial opportunity: standardised account s
 
 The scope is deliberately limited to improvements that can build on existing systems rather than requiring a complete replacement or complex customer portal. The workbook estimates suggest standardised statuses have a Year 1 cost of approximately £54,000, while callback reminders are estimated at £102,000. These are estimates, not confirmed delivery costs, and the capacity benefits should not be presented as guaranteed cash savings. A pilot, representative involvement, customer testing at a later stage and Finance and Compliance approval will help manage adoption and operational risks. This makes Phase 1 a practical foundation for further automation and potential self-service development.
 
+## Deliverable planning
+
+Deliverable	Completion	Time required	Main tasks
+To-Be workflow	Day 2 morning	4–5 hours	Main process, agent escalation, compliance/legal review, manager intervention and exception paths.
+Jira backlog	Day 2 afternoon – Day 3 morning	4–5 hours	User stories, acceptance criteria, dependencies, priorities and realistic complexity estimates.
+Annotated prototype	Day 3 afternoon	3–3.5 hours	Customer record, account statuses, callback management and management dashboard.
+Consistency check	Day 3 end	30 minutes	Check prototype screens against Jira stories and acceptance criteria. Identify missing or inconsistent features.
+Executive briefing deck and notes	Day 4 morning and early afternoon	3–4 hours	Use Pyramid Principle structure, link recommendations to evidence, workflow, Jira stories, costs and benefits.
+Recording	Day 4 afternoon	1–1.5 hours	Rehearse, record and check audio and timing.
+Final review and submission	Day 4 final session	1 hour	Check consistency across all deliverables, formatting, completeness and submission requirements.
