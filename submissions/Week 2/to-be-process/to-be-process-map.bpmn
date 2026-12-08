@@ -1,0 +1,735 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="Defs" targetNamespace="http://sigmalabs.co.uk/bpmn/to-be-debt-recovery-phase1" exporter="Camunda Modeler" exporterVersion="5.54.0">
+  <bpmn:collaboration id="Collab">
+    <bpmn:participant id="PToBe" name="To-be debt recovery: Phase 1 customer and representative portals" processRef="Proc" />
+    <bpmn:textAnnotation id="N_scope">
+      <bpmn:text>SCOPE NOTE (Phase 1): Built only from the in-scope capabilities in scope.md: secure login, account information and payment options, promise to pay, one-off online payment, confirmation, unified customer record, standard statuses and mandatory fields, callback ownership, reminders and overdue flags, and a basic dashboard. Not modelled because they are excluded from Phase 1: automated payment plans and affordability decisions, automated specialist or high-risk routing, automated duplicate-contact prevention, AI-driven recovery decisions, and replacing legacy systems. PAIN POINT KEY (Week 1): PP1 unified customer record; PP2 reliable activity data; PP3 callback enforcement; PP4 know what was promised; PP5 vulnerable customers and hand-offs; PP6 avoid re-contact (not addressed in Phase 1). Red outline = exception path.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N_ver">
+      <bpmn:text>EXCEPTION 1 - FAILED VERIFICATION: No account data is shown. The attempt is logged against the record and the customer is shown a support contact route. The path ends here. Addresses PP2: every access attempt is recorded in a standard, reportable way.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_ver" associationDirection="None" sourceRef="N_ver" targetRef="P2" />
+    <bpmn:textAnnotation id="N_aband">
+      <bpmn:text>EXCEPTION 3 - CUSTOMER ABANDONMENT: If the customer takes no action before the session times out, the last step reached is logged and a follow-up date is set so the case does not go quiet. The path ends here. Addresses PP3: nothing is left without a follow-up date.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_aband" associationDirection="None" sourceRef="N_aband" targetRef="A1" />
+    <bpmn:textAnnotation id="N_plan">
+      <bpmn:text>EXCEPTION 2 - INELIGIBLE PAYMENT-PLAN CASE: Phase 1 offers only a promise to pay or a one-off payment. The portal makes no affordability or eligibility decision: a customer who needs a plan is told it is not offered online and is routed to a representative. Addresses PP5: hardship needs human judgment.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_plan" associationDirection="None" sourceRef="N_plan" targetRef="P7" />
+    <bpmn:textAnnotation id="N_ctx">
+      <bpmn:text>OUTCOME 5 - CONTEXT PRESERVED ON HAND-OFF: The context package holds the verification result, the customer's stated reason, account snapshot, earlier promises and payments, and the actions taken in the session. The rep sees it inside the unified record, so the customer does not repeat their situation (SN-036) and the rep decides on hardship or vulnerability. Addresses PP1 and PP5.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_ctx" associationDirection="None" sourceRef="N_ctx" targetRef="DO1" />
+    <bpmn:textAnnotation id="N_o1">
+      <bpmn:text>OUTCOME 1 - REDUCED ADMIN EFFORT: The portal writes the status, mandatory fields and activity log, so reps no longer re-key updates into spreadsheets. Measure: share of tracker activity that is spreadsheet reconciliation (baseline 1,458 of 9,890, 15%). Addresses PP2 and PP1.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_o1" associationDirection="None" sourceRef="N_o1" targetRef="P8" />
+    <bpmn:textAnnotation id="N_o2">
+      <bpmn:text>OUTCOME 2 - FASTER NEXT ACTION: The callback exists the moment the customer asks, with an owner, a due date and context, so the rep opens one task instead of searching the legacy database, email tracker and sheets. Measure: time from customer request to first rep contact. Addresses PP1 (up to five records per customer) and PP3.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_o2" associationDirection="None" sourceRef="N_o2" targetRef="R1" />
+    <bpmn:textAnnotation id="N_o3">
+      <bpmn:text>OUTCOME 3 - IMPROVED FOLLOW-UP CONSISTENCY: Every promise and callback has an owner and a follow-up date, with reminders and overdue flags. Measure: callbacks completed on time and open items with no follow-up date (baseline 1,465 of 9,890 rows, 15%). Addresses PP3, and PP4 because promises are recorded centrally (SN-002).</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_o3" associationDirection="None" sourceRef="N_o3" targetRef="R4" />
+    <bpmn:textAnnotation id="N_o4">
+      <bpmn:text>OUTCOME 4 - CLEARER REPORTING: The dashboard reads the same standard statuses and mandatory fields: overdue callbacks, callbacks on time, missing account information, standard status use, portal activity and payments. Managers no longer check three sheets or read other reps' notes to see what is happening (SN-063, SN-094), and the finance activity count can match the database (SN-048, SN-123). Measure: reports produced without manual reconciliation. Addresses PP2 (19 raw status labels map to 9 real statuses) and PP1.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_o4" associationDirection="None" sourceRef="N_o4" targetRef="P10" />
+    <bpmn:textAnnotation id="N_o6">
+      <bpmn:text>OUTCOME 6 - CUSTOMERS NO LONGER HAVE TO PHONE: Customers see what they owe, their payment options and what was promised, and can promise or pay online. This removes the repeat calls (up to three, SN-002), the not knowing what they owe (SN-047) and the belief that they must phone to pay (SN-017). Resolution is faster, which protects customer confidence (SN-032). Addresses PP4.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_o6" associationDirection="None" sourceRef="N_o6" targetRef="C2" />
+    <bpmn:textAnnotation id="N_o7">
+      <bpmn:text>OUTCOME 7 - REP TIME FOCUSED ON COMPLEX CASES: Routine promises and payments are handled and logged in the portal, so reps spend their time on callbacks, hardship and vulnerable customers that need human judgment (SN-054, SN-041) instead of chasing and re-keying. Measure: share of rep time on routine admin. Addresses PP5 and PP1.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_o7" associationDirection="None" sourceRef="N_o7" targetRef="E4" />
+    <bpmn:textAnnotation id="N_o8">
+      <bpmn:text>OUTCOME 8 - FASTER ONBOARDING AND FEWER DROPPED CASES: One record and one set of standard statuses replace memorised workarounds, so new starters have less to learn (about two weeks longer today, SN-013, SN-020), and cases passed between shifts keep an owner and date (SN-040). Addresses PP1, PP2 and PP3.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_N_o8" associationDirection="None" sourceRef="N_o8" targetRef="R3" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proc" isExecutable="false">
+    <bpmn:laneSet id="LS">
+      <bpmn:lane id="Lane_Customer" name="Customer">
+        <bpmn:flowNodeRef>S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>C1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>C2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>BT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>C3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>C4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>C6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Portal" name="Portal">
+        <bpmn:flowNodeRef>P1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PG1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DO1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P11</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Rep" name="Representative">
+        <bpmn:flowNodeRef>R1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E5</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Manager" name="Team Leader / Management">
+        <bpmn:flowNodeRef>R5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E7</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S1" name="Customer opens the portal">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="C1" name="Enter login details">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="P1" name="Verify customer identity">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="G1" name="Identity verified?">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P2" name="Log failed attempt and show support contact options">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E1" name="Ended: verification failed">
+      <bpmn:incoming>F5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="P3" name="Show account information, balance, payment options and history">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="C2" name="Review account and choose an action">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="BT" name="Session times out" attachedToRef="C2">
+      <bpmn:outgoing>F9</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="BT_def" />
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="A1" name="Log abandoned session and set follow-up date">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E2" name="Ended: session abandoned">
+      <bpmn:incoming>F10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="G2" name="Customer&#39;s choice">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="C3" name="Enter promise amount and date">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="C4" name="Enter payment details with secure provider">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="P6" name="Explain payment plans are not offered online and capture callback request">
+      <bpmn:incoming>F13</bpmn:incoming>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="P7" name="Create callback with owner, due date and context package">
+      <bpmn:dataOutputAssociation id="DOA1">
+        <bpmn:targetRef>DO1</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="P5" name="Process one-off payment through secure payment provider">
+      <bpmn:incoming>F15</bpmn:incoming>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="P4" name="Record promise to pay">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F19a</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="G4" name="Vulnerable or financially stretched?">
+      <bpmn:incoming>F19a</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+      <bpmn:outgoing>F19b</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="M">
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P8" name="Apply standard status and mandatory fields, log activity, set follow-up date">
+      <bpmn:incoming>F20</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="PG1">
+      <bpmn:incoming>F21</bpmn:incoming>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+      <bpmn:outgoing>F25</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="P9" name="Send confirmation and update customer history">
+      <bpmn:incoming>F22</bpmn:incoming>
+      <bpmn:outgoing>F23</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="C6" name="Receive confirmation">
+      <bpmn:incoming>F23</bpmn:incoming>
+      <bpmn:outgoing>F24</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="E3" name="Completed: payment or promise confirmed">
+      <bpmn:incoming>F24</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="P10" name="Update management dashboard">
+      <bpmn:incoming>F25</bpmn:incoming>
+      <bpmn:outgoing>F26</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="R4" name="Review reminders and dashboard, follow up due and overdue callbacks">
+      <bpmn:incoming>F26</bpmn:incoming>
+      <bpmn:outgoing>F27</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="E4" name="Hand-off: representative follow-up">
+      <bpmn:incoming>F27</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="R1" name="Open callback task in unified customer record with context package">
+      <bpmn:outgoing>F28</bpmn:outgoing>
+      <bpmn:property id="Property_R1" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA1">
+        <bpmn:sourceRef>DO1</bpmn:sourceRef>
+        <bpmn:targetRef>Property_R1</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:userTask id="R2" name="Contact customer and assess the case manually">
+      <bpmn:incoming>F28</bpmn:incoming>
+      <bpmn:outgoing>F29</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="R3" name="Apply standard status, complete mandatory fields, set next follow-up">
+      <bpmn:incoming>F29</bpmn:incoming>
+      <bpmn:outgoing>F30</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="R5" name="Manager reviews hardship, vulnerability or complexity and decides next action">
+      <bpmn:incoming>F32</bpmn:incoming>
+      <bpmn:outgoing>F34</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="R6" name="Compliance and legal team review case for regulatory or legal risk">
+      <bpmn:incoming>F33</bpmn:incoming>
+      <bpmn:outgoing>F35</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="E6" name="Hand-off: manager escalation">
+      <bpmn:incoming>F34</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="E7" name="Hand-off: legal and compliance review">
+      <bpmn:incoming>F35</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObjectReference id="DO1" name="Context package" dataObjectRef="DObj1" />
+    <bpmn:dataObject id="DObj1" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S1" targetRef="C1" />
+    <bpmn:sequenceFlow id="F2" sourceRef="C1" targetRef="P1" />
+    <bpmn:sequenceFlow id="F3" sourceRef="P1" targetRef="G1" />
+    <bpmn:sequenceFlow id="F4" name="No" sourceRef="G1" targetRef="P2" />
+    <bpmn:sequenceFlow id="F5" sourceRef="P2" targetRef="E1" />
+    <bpmn:sequenceFlow id="F6" name="Yes" sourceRef="G1" targetRef="P3" />
+    <bpmn:sequenceFlow id="F7" sourceRef="P3" targetRef="C2" />
+    <bpmn:sequenceFlow id="F8" sourceRef="C2" targetRef="G2" />
+    <bpmn:sequenceFlow id="F9" sourceRef="BT" targetRef="A1" />
+    <bpmn:sequenceFlow id="F10" sourceRef="A1" targetRef="E2" />
+    <bpmn:sequenceFlow id="F11" name="Promise to pay" sourceRef="G2" targetRef="C3" />
+    <bpmn:sequenceFlow id="F12" name="Pay now" sourceRef="G2" targetRef="C4" />
+    <bpmn:sequenceFlow id="F13" name="Needs a payment plan (not offered online)" sourceRef="G2" targetRef="P6" />
+    <bpmn:sequenceFlow id="F14" sourceRef="C3" targetRef="P4" />
+    <bpmn:sequenceFlow id="F19a" sourceRef="P4" targetRef="G4" />
+    <bpmn:sequenceFlow id="F19" name="No" sourceRef="G4" targetRef="M" />
+    <bpmn:sequenceFlow id="F19b" name="Yes" sourceRef="G4" targetRef="P11" />
+    <bpmn:sequenceFlow id="F15" sourceRef="C4" targetRef="P5" />
+    <bpmn:sequenceFlow id="F20" sourceRef="M" targetRef="P8" />
+    <bpmn:sequenceFlow id="F21" sourceRef="P8" targetRef="PG1" />
+    <bpmn:sequenceFlow id="F22" sourceRef="PG1" targetRef="P9" />
+    <bpmn:sequenceFlow id="F23" sourceRef="P9" targetRef="C6" />
+    <bpmn:sequenceFlow id="F24" sourceRef="C6" targetRef="E3" />
+    <bpmn:sequenceFlow id="F25" sourceRef="PG1" targetRef="P10" />
+    <bpmn:sequenceFlow id="F26" sourceRef="P10" targetRef="R4" />
+    <bpmn:sequenceFlow id="F27" sourceRef="R4" targetRef="E4" />
+    <bpmn:sequenceFlow id="F28" sourceRef="R1" targetRef="R2" />
+    <bpmn:sequenceFlow id="F29" sourceRef="R2" targetRef="R3" />
+    <bpmn:sequenceFlow id="F30" sourceRef="R3" targetRef="G3" />
+    <bpmn:sequenceFlow id="F31" name="Routine case" sourceRef="G3" targetRef="E5" />
+    <bpmn:sequenceFlow id="F32" name="Hardship / vulnerable" sourceRef="G3" targetRef="R5" />
+    <bpmn:sequenceFlow id="F33" name="Legal / regulatory risk" sourceRef="G3" targetRef="R6" />
+    <bpmn:sequenceFlow id="F34" sourceRef="R5" targetRef="E6" />
+    <bpmn:sequenceFlow id="F35" sourceRef="R6" targetRef="E7" />
+    <bpmn:exclusiveGateway id="G3" name="Case complexity">
+      <bpmn:incoming>F30</bpmn:incoming>
+      <bpmn:outgoing>F31</bpmn:outgoing>
+      <bpmn:outgoing>F32</bpmn:outgoing>
+      <bpmn:outgoing>F33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="E5" name="Closed: representative owns the case">
+      <bpmn:incoming>F31</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="P11" name="Flag promise for manual review by representative">
+      <bpmn:incoming>F19b</bpmn:incoming>
+    </bpmn:serviceTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+      <bpmndi:BPMNShape id="PToBe_di" bpmnElement="PToBe" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2220" height="1480" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Manager_di" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="190" y="1260" width="2190" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Rep_di" bpmnElement="Lane_Rep" isHorizontal="true">
+        <dc:Bounds x="190" y="960" width="2190" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Portal_di" bpmnElement="Lane_Portal" isHorizontal="true">
+        <dc:Bounds x="190" y="400" width="2190" height="560" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Customer_di" bpmnElement="Lane_Customer" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2190" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S1_di" bpmnElement="S1">
+        <dc:Bounds x="232" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="200" y="262" width="100" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C1_di" bpmnElement="C1">
+        <dc:Bounds x="300" y="195" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_di" bpmnElement="P1">
+        <dc:Bounds x="460" y="475" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
+        <dc:Bounds x="655" y="495" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="630" y="462" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_di" bpmnElement="P2" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="730" y="595" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1_di" bpmnElement="E1" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="912" y="622" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="880" y="662" width="100" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_di" bpmnElement="P3">
+        <dc:Bounds x="760" y="475" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C2_di" bpmnElement="C2">
+        <dc:Bounds x="910" y="195" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_di" bpmnElement="A1" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="940" y="735" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2_di" bpmnElement="E2" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="1122" y="762" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1100" y="802" width="80" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true">
+        <dc:Bounds x="1165" y="215" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="188" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C3_di" bpmnElement="C3">
+        <dc:Bounds x="1310" y="85" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C4_di" bpmnElement="C4">
+        <dc:Bounds x="1310" y="195" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_di" bpmnElement="P6" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="1120" y="475" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_di" bpmnElement="P7" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="1120" y="605" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_di" bpmnElement="P5">
+        <dc:Bounds x="1310" y="475" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_di" bpmnElement="P4">
+        <dc:Bounds x="1460" y="475" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_di" bpmnElement="G4" isMarkerVisible="true">
+        <dc:Bounds x="1645" y="495" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1623" y="445" width="94" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M_di" bpmnElement="M" isMarkerVisible="true">
+        <dc:Bounds x="1645" y="495" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_di" bpmnElement="P8">
+        <dc:Bounds x="1730" y="475" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PG1_di" bpmnElement="PG1">
+        <dc:Bounds x="1925" y="495" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_di" bpmnElement="P9">
+        <dc:Bounds x="2020" y="475" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C6_di" bpmnElement="C6">
+        <dc:Bounds x="2020" y="195" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3_di" bpmnElement="E3">
+        <dc:Bounds x="2222" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2190" y="262" width="100" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_di" bpmnElement="P10">
+        <dc:Bounds x="1880" y="635" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R4_di" bpmnElement="R4">
+        <dc:Bounds x="1880" y="1055" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E4_di" bpmnElement="E4">
+        <dc:Bounds x="2082" y="1082" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2050" y="1122" width="100" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_di" bpmnElement="R1" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="1120" y="1055" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_di" bpmnElement="R2" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="1310" y="1055" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R3_di" bpmnElement="R3" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="1480" y="1055" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R5_di" bpmnElement="R5">
+        <dc:Bounds x="1760" y="1310" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R6_di" bpmnElement="R6">
+        <dc:Bounds x="1760" y="1430" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E6_di" bpmnElement="E6">
+        <dc:Bounds x="1952" y="1337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1920" y="1377" width="100" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E7_di" bpmnElement="E7">
+        <dc:Bounds x="1952" y="1457" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1920" y="1497" width="100" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO1_di" bpmnElement="DO1">
+        <dc:Bounds x="1252" y="785" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1230" y="838" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_di" bpmnElement="G3" isMarkerVisible="true">
+        <dc:Bounds x="1675" y="1075" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1725" y="1130" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E5_di" bpmnElement="E5" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="1782" y="1032" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1745" y="982" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P11_di" bpmnElement="P11">
+        <dc:Bounds x="1660" y="675" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BT_di" bpmnElement="BT" bioc:stroke="#c62828" bioc:fill="#ffebee">
+        <dc:Bounds x="992" y="267" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1030" y="300" width="90" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="268" y="240" />
+        <di:waypoint x="300" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="440" y="240" />
+        <di:waypoint x="530" y="240" />
+        <di:waypoint x="530" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="600" y="520" />
+        <di:waypoint x="655" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4" bioc:stroke="#c62828">
+        <di:waypoint x="680" y="545" />
+        <di:waypoint x="680" y="640" />
+        <di:waypoint x="730" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="688" y="575" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5" bioc:stroke="#c62828">
+        <di:waypoint x="870" y="640" />
+        <di:waypoint x="912" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="705" y="520" />
+        <di:waypoint x="760" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="715" y="500" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="830" y="475" />
+        <di:waypoint x="830" y="240" />
+        <di:waypoint x="910" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="1050" y="240" />
+        <di:waypoint x="1165" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9" bioc:stroke="#c62828">
+        <di:waypoint x="1010" y="303" />
+        <di:waypoint x="1010" y="735" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10" bioc:stroke="#c62828">
+        <di:waypoint x="1080" y="780" />
+        <di:waypoint x="1122" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1190" y="215" />
+        <di:waypoint x="1190" y="130" />
+        <di:waypoint x="1310" y="130" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1198" y="160" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1215" y="240" />
+        <di:waypoint x="1310" y="240" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1228" y="220" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13" bioc:stroke="#c62828">
+        <di:waypoint x="1190" y="265" />
+        <di:waypoint x="1190" y="475" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1198" y="320" width="100" height="54" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1450" y="130" />
+        <di:waypoint x="1530" y="130" />
+        <di:waypoint x="1530" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19a_di" bpmnElement="F19a">
+        <di:waypoint x="1600" y="520" />
+        <di:waypoint x="1645" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19">
+        <di:waypoint x="1695" y="520" />
+        <di:waypoint x="1730" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1704" y="502" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19b_di" bpmnElement="F19b">
+        <di:waypoint x="1670" y="545" />
+        <di:waypoint x="1670" y="625" />
+        <di:waypoint x="1710" y="625" />
+        <di:waypoint x="1710" y="675" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1716" y="637" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1380" y="285" />
+        <di:waypoint x="1380" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20">
+        <di:waypoint x="1695" y="520" />
+        <di:waypoint x="1730" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F21_di" bpmnElement="F21">
+        <di:waypoint x="1870" y="520" />
+        <di:waypoint x="1925" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F22_di" bpmnElement="F22">
+        <di:waypoint x="1975" y="520" />
+        <di:waypoint x="2020" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F23_di" bpmnElement="F23">
+        <di:waypoint x="2090" y="475" />
+        <di:waypoint x="2090" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F24_di" bpmnElement="F24">
+        <di:waypoint x="2160" y="240" />
+        <di:waypoint x="2222" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F25_di" bpmnElement="F25">
+        <di:waypoint x="1950" y="545" />
+        <di:waypoint x="1950" y="635" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F26_di" bpmnElement="F26">
+        <di:waypoint x="1950" y="725" />
+        <di:waypoint x="1950" y="1055" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F27_di" bpmnElement="F27">
+        <di:waypoint x="2020" y="1100" />
+        <di:waypoint x="2082" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F28_di" bpmnElement="F28" bioc:stroke="#c62828">
+        <di:waypoint x="1260" y="1100" />
+        <di:waypoint x="1310" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F29_di" bpmnElement="F29" bioc:stroke="#c62828">
+        <di:waypoint x="1450" y="1100" />
+        <di:waypoint x="1480" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F30_di" bpmnElement="F30" bioc:stroke="#c62828">
+        <di:waypoint x="1620" y="1100" />
+        <di:waypoint x="1675" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F31_di" bpmnElement="F31">
+        <di:waypoint x="1700" y="1075" />
+        <di:waypoint x="1700" y="1050" />
+        <di:waypoint x="1782" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1658" y="1033" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F32_di" bpmnElement="F32">
+        <di:waypoint x="1693" y="1118" />
+        <di:waypoint x="1693" y="1355" />
+        <di:waypoint x="1760" y="1355" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1669" y="1300" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F33_di" bpmnElement="F33">
+        <di:waypoint x="1693" y="1118" />
+        <di:waypoint x="1693" y="1475" />
+        <di:waypoint x="1760" y="1475" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1669" y="1420" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F34_di" bpmnElement="F34">
+        <di:waypoint x="1900" y="1355" />
+        <di:waypoint x="1952" y="1355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F35_di" bpmnElement="F35">
+        <di:waypoint x="1900" y="1475" />
+        <di:waypoint x="1952" y="1475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="N_scope_di" bpmnElement="N_scope">
+        <dc:Bounds x="200" y="990" width="820" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_ver_di" bpmnElement="N_ver">
+        <dc:Bounds x="210" y="640" width="330" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_aband_di" bpmnElement="N_aband">
+        <dc:Bounds x="780" y="850" width="330" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_plan_di" bpmnElement="N_plan">
+        <dc:Bounds x="1300" y="650" width="310" height="115" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_ctx_di" bpmnElement="N_ctx">
+        <dc:Bounds x="1310" y="785" width="330" height="145" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_o1_di" bpmnElement="N_o1">
+        <dc:Bounds x="1600" y="90" width="310" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_o2_di" bpmnElement="N_o2">
+        <dc:Bounds x="1040" y="1560" width="330" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_o3_di" bpmnElement="N_o3">
+        <dc:Bounds x="2000" y="1560" width="330" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_o4_di" bpmnElement="N_o4">
+        <dc:Bounds x="2050" y="600" width="310" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_o6_di" bpmnElement="N_o6">
+        <dc:Bounds x="450" y="88" width="420" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_o7_di" bpmnElement="N_o7">
+        <dc:Bounds x="2170" y="980" width="200" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N_o8_di" bpmnElement="N_o8">
+        <dc:Bounds x="1390" y="1570" width="390" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA1_di" bpmnElement="DOA1">
+        <di:waypoint x="1230" y="695" />
+        <di:waypoint x="1262" y="785" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA1_di" bpmnElement="DIA1">
+        <di:waypoint x="1270" y="835" />
+        <di:waypoint x="1245" y="1055" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_ver_di" bpmnElement="As_N_ver">
+        <di:waypoint x="540" y="690" />
+        <di:waypoint x="800" y="685" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_aband_di" bpmnElement="As_N_aband">
+        <di:waypoint x="1010" y="850" />
+        <di:waypoint x="1010" y="825" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_plan_di" bpmnElement="As_N_plan">
+        <di:waypoint x="1300" y="700" />
+        <di:waypoint x="1260" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_ctx_di" bpmnElement="As_N_ctx">
+        <di:waypoint x="1310" y="810" />
+        <di:waypoint x="1288" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_o1_di" bpmnElement="As_N_o1">
+        <di:waypoint x="1750" y="220" />
+        <di:waypoint x="1760" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_o2_di" bpmnElement="As_N_o2">
+        <di:waypoint x="1190" y="1560" />
+        <di:waypoint x="1190" y="1145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_o3_di" bpmnElement="As_N_o3">
+        <di:waypoint x="2122" y="1560" />
+        <di:waypoint x="1967" y="1145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_o4_di" bpmnElement="As_N_o4">
+        <di:waypoint x="2050" y="680" />
+        <di:waypoint x="2020" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_o6_di" bpmnElement="As_N_o6">
+        <di:waypoint x="870" y="188" />
+        <di:waypoint x="950" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_o7_di" bpmnElement="As_N_o7">
+        <di:waypoint x="2170" y="1060" />
+        <di:waypoint x="2100" y="1082" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_N_o8_di" bpmnElement="As_N_o8">
+        <di:waypoint x="1550" y="1570" />
+        <di:waypoint x="1550" y="1145" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
