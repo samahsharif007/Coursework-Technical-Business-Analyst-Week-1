@@ -6,7 +6,7 @@ The customer-facing portal will allow customers to securely access their account
 
 The agent-facing portal will allow collections representatives and managers to access unified customer records, use standardised account statuses and mandatory fields, manage callbacks and review basic management reporting.
 
-Phase 1 prioritises the essential customer self-service and internal operational capabilities needed to improve debt resolution and recovery processes. Advanced customer features, recurring payment arrangements and complex analytics will be considered for later releases.
+Where a customer abandons a portal journey part-way, or a representative cannot reach a customer, Phase 1 records a follow-up with a due date and owner using the existing callback process (US-14). Phase 1 prioritises the essential customer self-service and internal operational capabilities needed to improve debt resolution and recovery processes. Advanced customer features, recurring payment arrangements and complex analytics will be considered for later releases.
 
 
 # ADKAR assessment

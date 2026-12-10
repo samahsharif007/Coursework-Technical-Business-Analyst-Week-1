@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Trust Bank – Portal Prototype</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f3f5f8;color:#1b2a41}
+  header{background:#12355b;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+  header h1{font-size:20px;margin:0}
+  main{max-width:960px;margin:24px auto;padding:0 16px}
+  .screen{display:none;background:#fff;border-radius:8px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .screen.active{display:block}
+  label{display:block;margin:12px 0 4px;font-weight:bold}
+  input,select{padding:8px;width:100%;max-width:340px;box-sizing:border-box;border:1px solid #9aa7b8;border-radius:4px}
+  button{background:#12355b;color:#fff;border:0;padding:10px 18px;border-radius:4px;cursor:pointer;margin:12px 8px 0 0;font-size:14px}
+  button.secondary{background:#e3e8ef;color:#12355b}
+  table{border-collapse:collapse;width:100%;margin:12px 0}
+  th,td{border:1px solid #d3dae4;padding:8px;text-align:left;font-size:14px}
+  th{background:#e9eef5}
+  .msg{padding:10px 14px;border-radius:4px;margin:12px 0;display:none}
+  .msg.show{display:block}
+  .err{background:#fde8e8;color:#8a1c1c}
+  .ok{background:#e4f6e8;color:#1d6b32}
+  .info{background:#e8f0fb;color:#1d3f7a}
+  .cards{display:flex;gap:12px;flex-wrap:wrap}
+  .card{flex:1;min-width:170px;background:#e9eef5;border-radius:6px;padding:14px;text-align:center}
+  .card b{display:block;font-size:28px}
+  .overdue{color:#b00020;font-weight:bold}
+  .note{font-size:12px;background:#fff8d6;border-left:4px solid #e0b400;padding:8px 10px;margin:0 0 16px;color:#5a4a00}
+  .hidden{display:none}
+  a.link{color:#12355b;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <h1>Legacy Trust Bank</h1>
+  <div><button class="secondary hidden" id="demoBtn" onclick="abandon(true)" title="Demo only">Demo: simulate 2-min timeout</button> <span id="who"></span> <button class="secondary hidden" id="logoutBtn" onclick="logout()">Log out</button></div>
+</header>
+<main>
+
+<!-- ===== 1. LANDING / LOGIN =====
+Story: US-01 Secure customer login; US-03 Authorised staff access
+Data: email, password, user type (customer / team member)
+Rules: both fields mandatory; valid email; staff accounts access the agent portal only; role (team leader / representative / Finance) decides what staff see; unauthorised staff get Access denied.
+Next: customer -> Identity verification; team member -> Team dashboard (or Finance report / Access denied).
+-->
+<section class="screen active" id="s-login">
+  <div class="note"><b>Story:</b> US-01, US-03 · <b>Data:</b> email, password, user type · <b>Rule:</b> both fields required, valid email; staff accounts access the agent portal only · <b>Next:</b> customer → Identity verification, team member → Team dashboard, Finance report or Access denied</div>
+  <h2>Log in</h2>
+  <label>I am a</label>
+  <select id="userType"><option value="customer">Customer</option><option value="staff">Team member</option></select>
+  <label>Email</label><input id="email" type="email" placeholder="name@example.com">
+  <label>Password</label><input id="password" type="password">
+  <div class="msg err" id="loginErr"></div>
+  <button onclick="login()">Log in</button>
+  <p style="font-size:12px;color:#556">Demo logins – customer: <b>jane@example.com</b> / <b>pass123</b> (verified), <b>sam@example.com</b> / <b>pass123</b> (not verified). Team leader: <b>leader@legacytrust.com</b>; representative: <b>rep@legacytrust.com</b>; Finance: <b>finance@legacytrust.com</b>; unauthorised staff: <b>temp@legacytrust.com</b> (all <b>pass123</b>, user type Team member)</p>
+</section>
+
+<!-- ===== 2. IDENTITY VERIFICATION =====
+Story: US-02 Verify customer identity
+Data: verification result, support contact options
+Rules: account access only if identity matches the account; on failure show "verification has failed" and support options.
+Next: success -> Account summary; failure -> contact support / back to login.
+(Failed-attempt logging is US-13, Phase 2 – excluded.)
+-->
+<section class="screen" id="s-verify">
+  <div class="note"><b>Story:</b> US-02 · <b>Data:</b> verification result, support contact options · <b>Rule:</b> account access only if identity is verified; otherwise show failure and support options · <b>Next:</b> success → Account summary; failure → contact support / back to login</div>
+  <h2>Identity verification</h2>
+  <div class="msg err show">Verification has failed. We could not confirm your identity, so your account details cannot be shown.</div>
+  <p><b>Contact support:</b></p>
+  <ul><li>Phone: 0800 000 1234 (Mon–Fri 8am–6pm)</li><li>Email: support@legacytrust.example</li></ul>
+  <button class="secondary" onclick="logout()">Back to login</button>
+</section>
+
+<!-- ===== 3. ACCOUNT SUMMARY =====
+Story: US-04 View customer account overview; US-05 View payment options
+Data: account holder, account number, status, outstanding balance, payment options, payment & promise history
+Rules: customer sees only their own account; balance reflects recorded payments.
+Next: Choose next action.
+-->
+<section class="screen" id="s-summary">
+  <div class="note"><b>Story:</b> US-04, US-05 · <b>Data:</b> account info, outstanding balance, payment options, payment/promise history · <b>Rule:</b> own account only; balance updated by recorded payments · <b>Next:</b> Choose next action</div>
+  <h2>Account summary</h2>
+  <p>Welcome, <b id="cName"></b></p>
+  <table>
+    <tr><th>Account number</th><td id="cAcct"></td><th>Status</th><td id="cStatus"></td></tr>
+    <tr><th>Outstanding balance</th><td id="cBal" colspan="3"></td></tr>
+  </table>
+  <p><b>Payment options:</b> pay now online (one-off payment) or record a promise to pay.</p>
+  <h3>History</h3>
+  <table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Detail</th></tr></thead><tbody id="cHist"></tbody></table>
+  <button onclick="show('s-action')">Choose what to do next</button>
+</section>
+
+<!-- ===== 4. CHOOSE NEXT ACTION =====
+Story: US-05 View payment options
+Data: available actions (payment plan, pay now, promise to pay)
+Rules: customer chooses an option; payment plans are not offered online (notice + support details shown).
+Next: Payment plan -> Payment plan notice; Pay now -> Payment; Promise to pay -> Promise form; Need extra support -> Unsupported case page.
+(Session timeout follow-up is US-14, Phase 2 – excluded.)
+-->
+<section class="screen" id="s-action">
+  <div class="note"><b>Story:</b> US-05 · <b>Data:</b> available payment options · <b>Rule:</b> customer picks an option; payment plans not offered online · <b>Next:</b> Plan notice, Payment, Promise form or Unsupported case page</div>
+  <h2>Choose your next step</h2>
+  <button onclick="show('s-plan')">Payment plan</button>
+  <button onclick="show('s-pay')">Pay now</button>
+  <button onclick="show('s-promise')">Promise to pay</button>
+  <button class="secondary" onclick="show('s-summary')">Back</button>
+  <p style="font-size:13px"><a class="link" onclick="show('s-support')">I may need extra support</a></p>
+</section>
+
+<!-- ===== 4a. PAYMENT PLAN NOTICE =====
+Story: US-05 View payment options
+Data: notice that payment plans are not offered online; support contact details
+Rules: automated payment plans are out of Phase 1 scope; no plan is created or requested in the portal.
+Next: contact support, or back to Choose next action.
+-->
+<section class="screen" id="s-plan">
+  <div class="note"><b>Story:</b> US-05 · <b>Data:</b> notice, support contact details · <b>Rule:</b> payment plans not offered online; nothing is recorded · <b>Next:</b> contact support or back to Choose next action</div>
+  <h2>Payment plans</h2>
+  <div class="msg info show">Payment plans are not offered online. Please contact our support team to discuss your options.</div>
+  <ul><li>Phone: 0800 000 1234 (Mon–Fri 8am–6pm)</li><li>Email: support@legacytrust.example</li></ul>
+  <button class="secondary" onclick="show('s-action')">Back</button>
+</section>
+
+<!-- ===== 4b. ROUTED-TO-REPRESENTATIVE / UNSUPPORTED CASE =====
+Story: US-05 (support route remains available); vulnerable-customer handling is US-15, Phase 2
+Data: explanatory message, support contact details
+Rules: the portal cannot detect vulnerability; it is handled manually outside the portal in Phase 1; portal support is a Phase 2 consideration. No flag is set.
+Next: contact support, or back to Choose next action.
+-->
+<section class="screen" id="s-support">
+  <div class="note"><b>Story:</b> US-05 (US-15 is Phase 2) · <b>Data:</b> message, support contact details · <b>Rule:</b> portal does not detect vulnerability; handled manually outside the portal in Phase 1 · <b>Next:</b> contact support or back</div>
+  <h2>Need extra support?</h2>
+  <div class="msg info show">This portal cannot identify or route customers who need extra support. In Phase 1 this is handled by our team outside the portal – please contact us directly.</div>
+  <ul><li>Phone: 0800 000 1234 (Mon–Fri 8am–6pm)</li><li>Email: support@legacytrust.example</li></ul>
+  <button class="secondary" onclick="show('s-action')">Back</button>
+</section>
+
+<!-- ===== 5a. PAY NOW =====
+Story: US-11 Make a one-off online payment
+Data: amount, cardholder name, card number, expiry (entered with the secure payment provider)
+Rules: 0 < amount <= balance; 16-digit card; expiry MM/YY; card details handled by the provider, not stored.
+Next: success -> Confirmation; error -> message and retry.
+-->
+<section class="screen" id="s-pay">
+  <div class="note"><b>Story:</b> US-11 · <b>Data:</b> amount, card details (secure provider) · <b>Rule:</b> 0 &lt; amount ≤ balance; 16-digit card; expiry required · <b>Next:</b> Confirmation (error → retry)</div>
+  <h2>Pay now – secure payment</h2>
+  <p class="msg info show">You are paying through our secure payment provider.</p>
+  <label>Amount (£)</label><input id="payAmt" type="number" min="1">
+  <label>Cardholder name</label><input id="payName">
+  <label>Card number</label><input id="payCard" maxlength="16" placeholder="16 digits">
+  <label>Expiry (MM/YY)</label><input id="payExp" placeholder="MM/YY">
+  <div class="msg err" id="payErr"></div>
+  <button onclick="doPay()">Pay</button><button class="secondary" onclick="show('s-action')">Back</button>
+</section>
+
+<!-- ===== 5b. PROMISE TO PAY =====
+Story: US-09 Submit a promise to pay; US-10 Record promise in agent portal
+Data: promise amount, promise date
+Rules: both mandatory; 0 < amount <= balance; date in the future.
+Next: Confirmation; promise recorded on the customer record.
+-->
+<section class="screen" id="s-promise">
+  <div class="note"><b>Story:</b> US-09, US-10 · <b>Data:</b> promise amount, promise date · <b>Rule:</b> both required; 0 &lt; amount ≤ balance; future date · <b>Next:</b> Confirmation; promise appears in agent portal</div>
+  <h2>Promise to pay</h2>
+  <label>Amount (£)</label><input id="prAmt" type="number" min="1">
+  <label>Date you will pay</label><input id="prDate" type="date">
+  <div class="msg err" id="prErr"></div>
+  <button onclick="doPromise()">Submit promise</button><button class="secondary" onclick="show('s-action')">Back</button>
+</section>
+
+<!-- ===== 6. CONFIRMATION =====
+Story: US-22 Clear confirmations & error messages; US-10 (a declined payment shows an error and lets the customer retry)
+Data: outcome, amount, date, reference
+Rules: confirmation shown on screen; history updated; promise recorded on customer record and shown on the management dashboard.
+Next: Account summary / log out.
+-->
+<section class="screen" id="s-confirm">
+  <div class="note"><b>Story:</b> US-22, US-10 · <b>Data:</b> outcome, amount, date, reference · <b>Rule:</b> confirmation shown on screen; history updated; promise recorded for dashboard · <b>Next:</b> Account summary / log out</div>
+  <h2>Confirmation</h2>
+  <div class="msg ok show" id="confMsg"></div>
+  <button onclick="renderSummary();show('s-summary')">Back to account summary</button>
+</section>
+
+<!-- ===== 6a. SESSION TIMEOUT / ABANDONED JOURNEY =====
+Story: US-14 Handle unsuccessful customer contact (should-have)
+Data: timeout message, support contact details
+Rules: if a customer is idle for 2 minutes, or logs out, part-way through the action / plan / payment / promise journey, the portal ends the session and records a follow-up (due today, owner = case owner) using the callback process; no promise or payment is recorded.
+Next: customer logs in again or contacts support; the follow-up appears in Callback management and the record history.
+-->
+<section class="screen" id="s-timeout">
+  <div class="note"><b>Story:</b> US-14 · <b>Data:</b> timeout message, support details · <b>Rule:</b> leaving part-way records a follow-up (due today, case owner); no promise/payment recorded · <b>Next:</b> log in again; follow-up appears in Callback management</div>
+  <h2>Your session has ended</h2>
+  <div class="msg info show">You left part-way through, so nothing has been submitted. We have noted a follow-up and a team member may contact you.</div>
+  <p>Support: 0800 000 1234 · support@legacytrust.example</p>
+  <button onclick="logout()">Back to login</button>
+</section>
+
+<!-- ===== 7. ACCESS DENIED =====
+Story: US-03 Authorised staff access
+Data: access denied message
+Rules: staff accounts without an authorised role cannot see any agent-portal data.
+Next: log out / back to login.
+-->
+<section class="screen" id="s-denied">
+  <div class="note"><b>Story:</b> US-03 · <b>Data:</b> access denied message · <b>Rule:</b> unauthorised staff see no agent-portal data · <b>Next:</b> back to login</div>
+  <h2>Access denied</h2>
+  <div class="msg err show">You are not authorised to use the agent portal. Please contact your team leader.</div>
+  <button class="secondary" onclick="logout()">Back to login</button>
+</section>
+
+<!-- ===== 8. TEAM DASHBOARD / MY CASES =====
+Story: US-03; US-21 View management dashboard; US-25 Send agent callback reminders; US-10 Record customer promise in agent portal
+Data: welcome message, open cases, callbacks due today, overdue callbacks, new promises to review, reminders (account, date, required action); team leader only: standardised status usage and customer portal activity
+Rules: management dashboard is for team leaders only; representatives see only their own cases and reminders; overdue callbacks stay flagged until completed.
+Next: Customer records (unified view); Callback management.
+-->
+<section class="screen" id="s-team">
+  <div class="note"><b>Story:</b> US-03, US-21, US-25, US-10 · <b>Data:</b> open cases, due today, overdue, new promises, reminders; leader: status usage, portal activity · <b>Rule:</b> dashboard for leaders only; reps see own cases; overdue stays flagged until completed · <b>Next:</b> Customer records or Callback management</div>
+  <h2 id="welcome"></h2>
+  <p id="viewLabel" style="font-size:13px"></p>
+  <div class="cards">
+    <div class="card"><b id="kOpen"></b>Open cases</div>
+    <div class="card"><b id="kDue"></b>Callbacks due today</div>
+    <div class="card"><b id="kOver" class="overdue"></b>Overdue callbacks</div>
+    <div class="card"><b id="kProm"></b>New promises to review</div>
+  </div>
+  <h3>Callback reminders</h3>
+  <table><thead><tr><th>Account</th><th>Callback date</th><th>Required action</th><th>Owner</th></tr></thead><tbody id="tRem"></tbody></table>
+  <h3>New customer promises</h3>
+  <table><thead><tr><th>Customer</th><th>Amount</th><th>Promise date</th><th>Status</th></tr></thead><tbody id="tProm"></tbody></table>
+  <div id="mgmt" class="hidden">
+    <h3>Standardised status usage</h3>
+    <table><thead><tr><th>Status</th><th>Cases</th></tr></thead><tbody id="tStat"></tbody></table>
+    <h3>Customer portal activity</h3>
+    <p id="activityText"></p>
+  </div>
+  <button onclick="renderCustomers();show('s-search')">Customer records</button>
+  <button onclick="renderCallbacks();show('s-callbacks')">Callback management</button>
+</section>
+
+<!-- ===== 9. UNIFIED CUSTOMER RECORD =====
+Story: US-06 View unified customer record; US-07 Standard status definitions; US-08 Update & record account status; US-18 Record a callback; US-19 Assign callback ownership
+Data: name, account, status, balance, contact history, promises and payments; status definitions
+Rules: status from the standard list (definitions shown); status, contact method and note mandatory; change recorded with user and date; callback needs date, owner and next action; reps see own cases only.
+Next: save record, record a callback, or back to dashboard.
+-->
+<section class="screen" id="s-search">
+  <div class="note"><b>Story:</b> US-06, US-07, US-08, US-18, US-19 · <b>Data:</b> customer details, balance, history, promises/payments, status definitions · <b>Rule:</b> standard status + mandatory contact method and note, recorded with user/date; callback needs date, owner, next action · <b>Next:</b> save / record callback / dashboard</div>
+  <h2>Customer records</h2>
+  <button class="secondary" onclick="renderTeam();show('s-team')">Back to dashboard</button>
+  <table><thead><tr><th>Name</th><th>Account</th><th>Status</th><th>Balance</th><th>Case owner</th><th></th></tr></thead><tbody id="results"></tbody></table>
+  <div id="record" class="hidden">
+    <h3 id="rName"></h3>
+    <p id="rInfo"></p>
+    <h4>Status definitions</h4>
+    <table><thead><tr><th>Status</th><th>Definition</th></tr></thead><tbody id="defs"></tbody></table>
+    <label>Account status *</label>
+    <select id="rStatus"></select>
+    <label>Contact method *</label>
+    <select id="rMethod"><option value="">Select…</option><option>Phone</option><option>Email</option><option>Letter</option></select>
+    <label>Note *</label><input id="rNote">
+    <div class="msg err" id="rErr"></div>
+    <button onclick="saveStatus()">Save to record</button>
+    <div class="msg ok" id="rMsg"></div>
+    <h4>Contact history, promises and payments</h4>
+    <table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Detail</th></tr></thead><tbody id="rHist"></tbody></table>
+    <h4>Record a callback</h4>
+    <label>Callback date *</label><input type="date" id="cbDate">
+    <label>Owner *</label><select id="cbOwner"><option value="">Select…</option><option>A. Khan</option><option>B. Smith</option></select>
+    <label>Required action *</label><input id="cbAction" placeholder="e.g. Call to confirm promise">
+    <div class="msg err" id="cbErr"></div>
+    <button onclick="addCallback()">Save callback</button>
+  </div>
+</section>
+
+<!-- ===== 10. CALLBACK MANAGEMENT =====
+Story: US-18 Record a customer callback; US-19 Assign callback ownership; US-20 Record callback completion & outcome; US-25 Send agent callback reminders; US-14 follow-ups from abandoned journeys and unsuccessful contact (outcome "No answer" with a new callback)
+Data: customer, due date, owner (with previous owner and reassignment date), required action, reminder, due / overdue flag; outcome form
+Rules: date, owner and action mandatory; only authorised representatives can be owners; overdue stays flagged until completed; outcome mandatory; "further action required" needs a new date and owner; completed callbacks leave due/overdue lists and stop reminders.
+Next: assign owner, record outcome, or back to dashboard.
+-->
+<section class="screen" id="s-callbacks">
+  <div class="note"><b>Story:</b> US-18, US-19, US-20, US-25 · <b>Data:</b> customer, due date, owner, action, reminder, flag, outcome · <b>Rule:</b> overdue until completed; outcome mandatory; further action needs new date and owner · <b>Next:</b> assign owner / record outcome / dashboard</div>
+  <h2>Callback management</h2>
+  <table><thead><tr><th>Customer</th><th>Due date</th><th>Owner</th><th>Required action</th><th>Reminder</th><th>Flag</th><th></th></tr></thead><tbody id="cbRows"></tbody></table>
+  <div id="outcomeBox" class="hidden">
+    <h3 id="oTitle"></h3>
+    <label>Outcome *</label>
+    <select id="oOutcome" onchange="$('oNext').classList.toggle('hidden',this.value!=='Further action required')"><option value="">Select…</option><option>Customer contacted</option><option>No answer</option><option>Further action required</option></select>
+    <label>Notes</label><input id="oNotes">
+    <div id="oNext" class="hidden">
+      <label>New callback date *</label><input type="date" id="oDate">
+      <label>New owner *</label><select id="oOwner"><option value="">Select…</option><option>A. Khan</option><option>B. Smith</option></select>
+      <label>Next action *</label><input id="oAction">
+    </div>
+    <div class="msg err" id="oErr"></div>
+    <button onclick="saveOutcome()">Save outcome</button>
+  </div>
+  <h3>Completed callbacks</h3>
+  <table><thead><tr><th>Customer</th><th>Completed</th><th>Outcome</th><th>Notes</th></tr></thead><tbody id="doneRows"></tbody></table>
+  <button class="secondary" onclick="renderTeam();show('s-team')">Back to dashboard</button>
+</section>
+
+<!-- ===== 11. FINANCE EXCEPTIONS REPORT =====
+Story: US-12 Reconcile online payments (minimum viable control)
+Data: online payments not matched to a customer account: reference, date, amount, account reference, reason
+Rules: report lists unmatched payments only, for Finance review; Finance reviews within 24 hours; no automated posting.
+Next: Finance reviews and adjusts manually outside the portal; log out.
+-->
+<section class="screen" id="s-finance">
+  <div class="note"><b>Story:</b> US-12 · <b>Data:</b> unmatched online payments (reference, date, amount, account ref, reason) · <b>Rule:</b> unmatched only; Finance review within 24 hours; no automated posting · <b>Next:</b> manual adjustment outside portal</div>
+  <h2>Finance exceptions report – unmatched online payments</h2>
+  <table><thead><tr><th>Payment reference</th><th>Date</th><th>Amount</th><th>Account ref</th><th>Reason</th></tr></thead><tbody id="finRows"></tbody></table>
+</section>
+
+</main>
+<script>
+/* Demo data only. Dates are relative to today. */
+const d = n => { const t = new Date(); t.setDate(t.getDate()+n); return t.toISOString().slice(0,10); };
+const today = d(0);
+const STATUS = {
+  'Active':'Account open and in collections; no promise or callback in place.',
+  'Promise to pay':'Customer has recorded a promise with an amount and date.',
+  'Callback pending':'A callback has been recorded and is awaiting completion.',
+  'Paid':'Outstanding balance cleared.'
+};
+const users = {
+  'jane@example.com': {pw:'pass123', type:'customer', verified:true, id:'C1'},
+  'sam@example.com':  {pw:'pass123', type:'customer', verified:false, id:'C2'},
+  'leader@legacytrust.com': {pw:'pass123', type:'staff', role:'leader', name:'Team Leader'},
+  'rep@legacytrust.com': {pw:'pass123', type:'staff', role:'rep', name:'A. Khan'},
+  'finance@legacytrust.com': {pw:'pass123', type:'staff', role:'finance', name:'Finance'},
+  'temp@legacytrust.com': {pw:'pass123', type:'staff', role:'none', name:'Temp'}
+};
+const customers = {
+  C1:{name:'Jane Doe', email:'jane@example.com', acct:'LT-100234', status:'Active', balance:1250, owner:'A. Khan',
+      hist:[{date:d(-20),type:'Payment',amt:100,detail:'Online payment'},{date:d(-10),type:'Contact',amt:'',detail:'Letter sent'}]},
+  C2:{name:'Sam Patel', email:'sam@example.com', acct:'LT-100877', status:'Callback pending', balance:830, owner:'A. Khan', hist:[]},
+  C3:{name:'Priya Shah', email:'priya@example.com', acct:'LT-100912', status:'Promise to pay', balance:2100, owner:'B. Smith',
+      hist:[{date:d(-3),type:'Promise',amt:300,detail:'Promise for '+d(4)}]}
+};
+let callbacks = [
+  {id:1,cust:'C2',due:d(-2),owner:'A. Khan',action:'Call to arrange payment',done:false},
+  {id:2,cust:'C3',due:today,owner:'B. Smith',action:'Confirm promise to pay',done:false},
+  {id:3,cust:'C1',due:d(5),owner:'A. Khan',action:'Follow up on letter',done:false}
+];
+let promises = [{cust:'C3',amt:300,date:d(4),status:'Promise to pay'}];
+let stats = {logins:4, promises:1, payments:2};
+let unmatched = [{ref:'PAY-88121',date:d(-1),amt:150,acct:'LT-10O234',reason:'Account reference not found'}];
+let me = null, selected = null, openCb = null, current = 'screen', idleTimer = null;
+const JOURNEY = {'s-action':'Choose next action','s-plan':'Payment plan notice','s-support':'Extra support page','s-pay':'Pay now','s-promise':'Promise to pay'};
+const $ = id => document.getElementById(id);
+
+function show(id){current=id;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
+function msg(id,text){const e=$(id);e.textContent=text;e.classList.toggle('show',!!text);}
+const gbp = n => '£'+Number(n).toLocaleString();
+const mine = owner => me.role==='leader' || owner===me.name;
+const open = () => callbacks.filter(c=>!c.done && mine(c.owner));
+
+function login(){
+  const email=$('email').value.trim(), pw=$('password').value, type=$('userType').value;
+  if(!email||!pw) return msg('loginErr','Email and password are required.');
+  if(!/^\S+@\S+\.\S+$/.test(email)) return msg('loginErr','Enter a valid email address.');
+  const u=users[email];
+  if(!u||u.pw!==pw||u.type!==type) return msg('loginErr','Login details are incorrect.');
+  msg('loginErr','');
+  me=u; stats.logins++;
+  $('logoutBtn').classList.remove('hidden');
+  if(u.type==='staff'){
+    $('who').textContent=u.name;
+    if(u.role==='none') return show('s-denied');
+    if(u.role==='finance'){renderFinance();return show('s-finance');}
+    renderTeam();return show('s-team');
+  }
+  $('who').textContent='Customer';
+  if(!u.verified) return show('s-verify');
+  renderSummary(); show('s-summary');
+  $('demoBtn').classList.remove('hidden');resetIdle();
+}
+function resetIdle(){
+  clearTimeout(idleTimer);
+  if(me&&me.type==='customer'&&me.verified) idleTimer=setTimeout(()=>abandon(false),120000);
+}
+document.addEventListener('click',resetIdle);document.addEventListener('keydown',resetIdle);
+function recordAbandon(){
+  if(!me||me.type!=='customer'||!JOURNEY[current]) return false;
+  const c=customers[me.id], action=`Follow up: customer left the journey at "${JOURNEY[current]}"`;
+  if(callbacks.some(cb=>!cb.done&&cb.cust===me.id&&cb.action===action)) return true;
+  callbacks.push({id:Date.now(),cust:me.id,due:today,owner:c.owner,action,done:false});
+  c.hist.unshift({date:today,type:'Abandoned journey',amt:'',detail:action+'; follow-up due '+today+', owner '+c.owner});
+  return true;
+}
+function abandon(demo){
+  if(!me||me.type!=='customer') return;
+  if(!JOURNEY[current]) return demo?alert('Open the next-action, payment or promise screen first.'):undefined;
+  recordAbandon();clearTimeout(idleTimer);me=null;$('demoBtn').classList.add('hidden');$('who').textContent='';$('logoutBtn').classList.add('hidden');
+  show('s-timeout');
+}
+function logout(){recordAbandon();clearTimeout(idleTimer);$('demoBtn').classList.add('hidden');me=null;$('who').textContent='';$('logoutBtn').classList.add('hidden');$('password').value='';show('s-login');}
+
+function histRows(h){return h.length?h.map(x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${x.amt===''?'':gbp(x.amt)}</td><td>${x.detail}</td></tr>`).join(''):'<tr><td colspan="4">No history yet</td></tr>';}
+function renderSummary(){
+  const c=customers[me.id];
+  $('cName').textContent=c.name;$('cAcct').textContent=c.acct;$('cStatus').textContent=c.status;$('cBal').textContent=gbp(c.balance);
+  $('cHist').innerHTML=histRows(c.hist);
+}
+function doPay(){
+  const c=customers[me.id], amt=+$('payAmt').value;
+  if(!(amt>0)||amt>c.balance) return msg('payErr','Enter an amount above £0 and no more than your balance.');
+  if(!$('payName').value.trim()) return msg('payErr','Cardholder name is required.');
+  if(!/^\d{16}$/.test($('payCard').value)) return msg('payErr','Card number must be 16 digits.');
+  if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test($('payExp').value)) return msg('payErr','Expiry must be MM/YY.');
+  if($('payCard').value.endsWith('0000')) return msg('payErr','Your payment was declined. No money has been taken. Please check your details or try another card.');
+  msg('payErr','');
+  c.balance-=amt; c.hist.unshift({date:today,type:'Payment',amt,detail:'Online payment'}); stats.payments++;
+  if(c.balance===0) c.status='Paid';
+  $('confMsg').textContent=`Payment of ${gbp(amt)} successful. Reference LT-PAY-${Date.now()%100000}.`;
+  show('s-confirm');
+}
+function doPromise(){
+  const c=customers[me.id], amt=+$('prAmt').value, date=$('prDate').value;
+  if(!(amt>0)||amt>c.balance) return msg('prErr','Enter an amount above £0 and no more than your balance.');
+  if(!date||date<=today) return msg('prErr','Choose a promise date in the future.');
+  msg('prErr','');
+  c.status='Promise to pay'; c.hist.unshift({date:today,type:'Promise',amt,detail:'Promise for '+date});
+  promises.unshift({cust:me.id,amt,date,status:'Promise to pay'}); stats.promises++;
+  $('confMsg').textContent=`Your promise to pay ${gbp(amt)} on ${date} has been recorded.`;
+  show('s-confirm');
+}
+
+function flag(cb){return cb.due<today?'<span class="overdue">Overdue</span>':cb.due===today?'Due today':'Upcoming';}
+function renderTeam(){
+  const leader=me.role==='leader';
+  $('welcome').textContent='Welcome, '+me.name;
+  $('viewLabel').textContent=leader?'Management dashboard – all cases':'Your cases only';
+  const cbs=open();
+  $('kOpen').textContent=Object.values(customers).filter(c=>mine(c.owner)).length;
+  $('kDue').textContent=cbs.filter(c=>c.due===today).length;
+  $('kOver').textContent=cbs.filter(c=>c.due<today).length;
+  const rem=cbs.filter(c=>c.due<=today);
+  $('tRem').innerHTML=rem.map(c=>`<tr><td>${customers[c.cust].acct}</td><td>${c.due} ${flag(c)}</td><td>${c.action}</td><td>${c.owner}</td></tr>`).join('')||'<tr><td colspan="4">No reminders</td></tr>';
+  const ps=promises.filter(p=>mine(customers[p.cust].owner));
+  $('kProm').textContent=ps.length;
+  $('tProm').innerHTML=ps.map(p=>`<tr><td>${customers[p.cust].name}</td><td>${gbp(p.amt)}</td><td>${p.date}</td><td>${p.status}</td></tr>`).join('')||'<tr><td colspan="4">None</td></tr>';
+  $('mgmt').classList.toggle('hidden',!leader);
+  if(leader){
+    $('tStat').innerHTML=Object.keys(STATUS).map(k=>`<tr><td>${k}</td><td>${Object.values(customers).filter(c=>c.status===k).length}</td></tr>`).join('');
+    $('activityText').textContent=`Customer logins: ${stats.logins} · Promises submitted: ${stats.promises} · Online payments: ${stats.payments}`;
+  }
+}
+function renderCustomers(){
+  $('record').classList.add('hidden');
+  const rows=Object.entries(customers).filter(([k,c])=>mine(c.owner));
+  $('results').innerHTML=rows.map(([k,c])=>`<tr><td>${c.name}</td><td>${c.acct}</td><td>${c.status}</td><td>${gbp(c.balance)}</td><td>${c.owner}</td><td><a class="link" onclick="openRecord('${k}')">Open record</a></td></tr>`).join('')||'<tr><td colspan="6">No cases</td></tr>';
+}
+function openRecord(k){
+  selected=k;const c=customers[k];
+  $('record').classList.remove('hidden');$('rName').textContent=c.name;
+  $('rInfo').textContent=`${c.acct} · ${c.email} · Balance ${gbp(c.balance)} · Status ${c.status}`;
+  $('defs').innerHTML=Object.entries(STATUS).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  $('rStatus').innerHTML='<option value="">Select…</option>'+Object.keys(STATUS).map(k=>`<option>${k}</option>`).join('');
+  $('rMethod').value='';$('rNote').value='';
+  $('rHist').innerHTML=histRows(c.hist);msg('rMsg','');msg('rErr','');msg('cbErr','');
+}
+function saveStatus(){
+  if(!$('rStatus').value||!$('rMethod').value||!$('rNote').value.trim()) return msg('rErr','Status, contact method and note are mandatory.');
+  const c=customers[selected];c.status=$('rStatus').value;
+  c.hist.unshift({date:today,type:'Contact',amt:'',detail:`${$('rMethod').value}: ${$('rNote').value.trim()} (status: ${c.status}; updated by ${me.name} on ${today})`});
+  const k=selected;renderCustomers();openRecord(k);msg('rMsg','Record updated.');
+}
+function addCallback(){
+  const due=$('cbDate').value, owner=$('cbOwner').value, action=$('cbAction').value.trim();
+  if(!due) return msg('cbErr','Callback date is required.');
+  if(!owner) return msg('cbErr','A valid owner is required.');
+  if(!action) return msg('cbErr','Required action is mandatory.');
+  callbacks.push({id:Date.now(),cust:selected,due,owner,action,done:false});
+  customers[selected].hist.unshift({date:today,type:'Callback',amt:'',detail:`Callback ${due}, owner ${owner}: ${action}`});
+  openRecord(selected);msg('rMsg','Callback recorded.');
+}
+function renderCallbacks(){
+  const sorted=open().sort((a,b)=>a.due.localeCompare(b.due));
+  $('cbRows').innerHTML=sorted.map(cb=>`<tr><td>${customers[cb.cust].name}</td><td>${cb.due}</td>
+    <td><select onchange="reassign(${cb.id},this.value)">${['A. Khan','B. Smith'].map(o=>`<option ${o===cb.owner?'selected':''}>${o}</option>`).join('')}</select>${cb.prevOwner?`<br><small>Was ${cb.prevOwner}, reassigned ${cb.reassigned}</small>`:''}</td>
+    <td>${cb.action}</td><td>${cb.due<=today?'Reminder sent':'Scheduled'}</td><td>${flag(cb)}</td>
+    <td><a class="link" onclick="startOutcome(${cb.id})">Record outcome</a></td></tr>`).join('')||'<tr><td colspan="7">No outstanding callbacks</td></tr>';
+  $('doneRows').innerHTML=callbacks.filter(c=>c.done&&mine(c.owner)).map(c=>`<tr><td>${customers[c.cust].name}</td><td>${c.completedAt}</td><td>${c.outcome}</td><td>${c.notes||''}</td></tr>`).join('')||'<tr><td colspan="4">None</td></tr>';
+}
+function reassign(id,o){
+  const cb=callbacks.find(c=>c.id===id);
+  if(!['A. Khan','B. Smith'].includes(o)) return;
+  cb.prevOwner=cb.owner;cb.reassigned=today;cb.owner=o;renderCallbacks();
+}
+function startOutcome(id){
+  openCb=id;const cb=callbacks.find(c=>c.id===id);
+  $('outcomeBox').classList.remove('hidden');$('oTitle').textContent='Outcome – '+customers[cb.cust].name;
+  $('oOutcome').value='';$('oNotes').value='';$('oDate').value='';$('oOwner').value='';$('oAction').value='';$('oNext').classList.add('hidden');msg('oErr','');
+}
+function saveOutcome(){
+  const cb=callbacks.find(c=>c.id===openCb), out=$('oOutcome').value;
+  if(!out) return msg('oErr','Outcome is mandatory.');
+  const more=out==='Further action required';
+  if(more&&(!$('oDate').value||!$('oOwner').value||!$('oAction').value.trim())) return msg('oErr','A new date, owner and next action are required.');
+  cb.done=true;cb.outcome=out;cb.notes=$('oNotes').value.trim();cb.completedAt=new Date().toISOString().slice(0,16).replace('T',' ');
+  const c=customers[cb.cust];
+  c.hist.unshift({date:today,type:'Callback outcome',amt:'',detail:`${out}${cb.notes?': '+cb.notes:''}`});
+  if(more){
+    callbacks.push({id:Date.now(),cust:cb.cust,due:$('oDate').value,owner:$('oOwner').value,action:$('oAction').value.trim(),done:false});
+    c.hist.unshift({date:today,type:'Callback',amt:'',detail:`Callback ${$('oDate').value}, owner ${$('oOwner').value}: ${$('oAction').value.trim()}`});
+  }
+  $('outcomeBox').classList.add('hidden');renderCallbacks();
+}
+function renderFinance(){
+  $('finRows').innerHTML=unmatched.map(p=>`<tr><td>${p.ref}</td><td>${p.date}</td><td>${gbp(p.amt)}</td><td>${p.acct}</td><td>${p.reason}</td></tr>`).join('')||'<tr><td colspan="5">No unmatched payments</td></tr>';
+}
+</script>
+</body>
+</html>

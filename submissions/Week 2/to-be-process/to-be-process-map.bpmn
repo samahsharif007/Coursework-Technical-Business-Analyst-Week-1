@@ -16,7 +16,6 @@
     <bpmn:textAnnotation id="N_plan">
       <bpmn:text>EXCEPTION 2 - INELIGIBLE PAYMENT-PLAN CASE: Phase 1 offers only a promise to pay or a one-off payment. The portal makes no affordability or eligibility decision: a customer who needs a plan is told it is not offered online and is routed to a representative. Addresses PP5: hardship needs human judgment.</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:association id="As_N_plan" associationDirection="None" sourceRef="N_plan" targetRef="P7" />
     <bpmn:textAnnotation id="N_ctx">
       <bpmn:text>OUTCOME 5 - CONTEXT PRESERVED ON HAND-OFF: The context package holds the verification result, the customer's stated reason, account snapshot, earlier promises and payments, and the actions taken in the session. The rep sees it inside the unified record, so the customer does not repeat their situation (SN-036) and the rep decides on hardship or vulnerability. Addresses PP1 and PP5.</bpmn:text>
     </bpmn:textAnnotation>
@@ -72,7 +71,6 @@
         <bpmn:flowNodeRef>A1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>E2</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>P6</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>P7</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>P5</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>P4</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G4</bpmn:flowNodeRef>
@@ -159,11 +157,6 @@
     <bpmn:serviceTask id="P6" name="Explain payment plans are not offered online and capture callback request">
       <bpmn:incoming>F13</bpmn:incoming>
     </bpmn:serviceTask>
-    <bpmn:serviceTask id="P7" name="Create callback with owner, due date and context package">
-      <bpmn:dataOutputAssociation id="DOA1">
-        <bpmn:targetRef>DO1</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
     <bpmn:serviceTask id="P5" name="Process one-off payment through secure payment provider">
       <bpmn:incoming>F15</bpmn:incoming>
     </bpmn:serviceTask>
@@ -171,7 +164,7 @@
       <bpmn:incoming>F14</bpmn:incoming>
       <bpmn:outgoing>F19a</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:exclusiveGateway id="G4" name="Vulnerable or financially stretched?">
+    <bpmn:exclusiveGateway id="G4" name="Vulnerable or financially stretched? (phase 2)">
       <bpmn:incoming>F19a</bpmn:incoming>
       <bpmn:outgoing>F19</bpmn:outgoing>
       <bpmn:outgoing>F19b</bpmn:outgoing>
@@ -286,7 +279,7 @@
     <bpmn:endEvent id="E5" name="Closed: representative owns the case">
       <bpmn:incoming>F31</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:serviceTask id="P11" name="Flag promise for manual review by representative">
+    <bpmn:serviceTask id="P11" name="Flag promise for manual review by representative (phase 2)">
       <bpmn:incoming>F19b</bpmn:incoming>
     </bpmn:serviceTask>
   </bpmn:process>
@@ -303,6 +296,7 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Portal_di" bpmnElement="Lane_Portal" isHorizontal="true">
         <dc:Bounds x="190" y="400" width="2190" height="560" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Customer_di" bpmnElement="Lane_Customer" isHorizontal="true">
         <dc:Bounds x="190" y="80" width="2190" height="320" />
@@ -364,9 +358,6 @@
       <bpmndi:BPMNShape id="P6_di" bpmnElement="P6" bioc:stroke="#c62828" bioc:fill="#ffebee">
         <dc:Bounds x="1120" y="475" width="140" height="90" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P7_di" bpmnElement="P7" bioc:stroke="#c62828" bioc:fill="#ffebee">
-        <dc:Bounds x="1120" y="605" width="140" height="90" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P5_di" bpmnElement="P5">
         <dc:Bounds x="1310" y="475" width="140" height="90" />
       </bpmndi:BPMNShape>
@@ -376,7 +367,7 @@
       <bpmndi:BPMNShape id="G4_di" bpmnElement="G4" isMarkerVisible="true">
         <dc:Bounds x="1645" y="495" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1623" y="445" width="94" height="40" />
+          <dc:Bounds x="1626" y="445" width="89" height="53" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="M_di" bpmnElement="M" isMarkerVisible="true">
@@ -459,6 +450,7 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P11_di" bpmnElement="P11">
         <dc:Bounds x="1660" y="675" width="140" height="90" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BT_di" bpmnElement="BT" bioc:stroke="#c62828" bioc:fill="#ffebee">
         <dc:Bounds x="992" y="267" width="36" height="36" />
@@ -651,9 +643,6 @@
       <bpmndi:BPMNShape id="N_aband_di" bpmnElement="N_aband">
         <dc:Bounds x="780" y="850" width="330" height="100" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="N_plan_di" bpmnElement="N_plan">
-        <dc:Bounds x="1300" y="650" width="310" height="115" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="N_ctx_di" bpmnElement="N_ctx">
         <dc:Bounds x="1310" y="785" width="330" height="145" />
       </bpmndi:BPMNShape>
@@ -678,10 +667,6 @@
       <bpmndi:BPMNShape id="N_o8_di" bpmnElement="N_o8">
         <dc:Bounds x="1390" y="1570" width="390" height="130" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="DOA1_di" bpmnElement="DOA1">
-        <di:waypoint x="1230" y="695" />
-        <di:waypoint x="1262" y="785" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DIA1_di" bpmnElement="DIA1">
         <di:waypoint x="1270" y="835" />
         <di:waypoint x="1245" y="1055" />
@@ -693,10 +678,6 @@
       <bpmndi:BPMNEdge id="As_N_aband_di" bpmnElement="As_N_aband">
         <di:waypoint x="1010" y="850" />
         <di:waypoint x="1010" y="825" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="As_N_plan_di" bpmnElement="As_N_plan">
-        <di:waypoint x="1300" y="700" />
-        <di:waypoint x="1260" y="650" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="As_N_ctx_di" bpmnElement="As_N_ctx">
         <di:waypoint x="1310" y="810" />
@@ -730,6 +711,9 @@
         <di:waypoint x="1550" y="1570" />
         <di:waypoint x="1550" y="1145" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="N_plan_di" bpmnElement="N_plan">
+        <dc:Bounds x="1150" y="580" width="310" height="115" />
+      </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

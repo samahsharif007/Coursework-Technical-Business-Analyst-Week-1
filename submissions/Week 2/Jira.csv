@@ -1,0 +1,338 @@
+﻿Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Description,Environment,Watchers,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Custom field (Development),Custom field (Issue color),Custom field (Rank),Custom field (Start date),Custom field (Team),Custom field (Vulnerability),Parent,Parent key,Parent summary,Status category,Status category changed
+US-25 – Send agent callback reminders,CSLT-34,10046,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 3:10 PM,09/Dec/26 3:55 PM,09/Dec/26 3:12 PM,,,0,"As a collections representative, I want to receive reminders when an assigned customer callback is due so that I can complete follow-ups on time.
+
+*Business value:* Reduces missed callbacks and improves follow-up consistency.
+
+*Acceptance criteria:*
+
+* The assigned representative receives a reminder when a callback is due.
+* The reminder identifies the relevant account, callback date and required action.
+* Overdue callbacks are clearly flagged until completed.
+* Completed callbacks no longer generate reminders.
+* Reminder timing and delivery method are agreed.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0009r:,,,,10019,CSLT-7,Non-functional requirements and messaging,To Do,09/Dec/26 3:10 PM
+US-20: Record callback completion and outcome,CSLT-33,10045,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Low,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:15 PM,09/Dec/26 3:55 PM,09/Dec/26 2:58 PM,,,0,"As a collections representative, I want to record the outcome of a callback so that the account history reflects what happened and whether further action is required.
+
+*Business value:* Creates a reliable contact history and allows managers to measure callback performance.
+
+*Acceptance criteria:*
+
+* The representative can record whether the callback was completed.
+* The representative can select an agreed callback outcome, such as customer contacted, no answer or further action required.
+* The representative can record notes and the next action where applicable.
+* The callback completion date and time are recorded.
+* Completed callbacks are no longer displayed as outstanding.
+* If another callback is required, a new callback date and owner must be recorded.
+* The callback outcome is visible in the unified customer record and available for management reporting.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0009o:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:15 PM
+US-19: Assign callback ownership,CSLT-32,10044,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:14 PM,09/Dec/26 3:56 PM,09/Dec/26 2:58 PM,,,0,"As a collections representative, I want each callback to have an assigned owner so that responsibility for completing the follow-up is clear.
+
+*Business value:* Prevents callbacks from being overlooked because no individual is responsible for completing them.
+
+*Acceptance criteria:*
+
+* Each new callback must have an assigned representative.
+* The assigned owner is visible in the customer record.
+* Only authorised representatives can be assigned callbacks.
+* A callback can be reassigned by an authorised representative or team leader.
+* The system records the previous owner, new owner and reassignment date.
+* A callback cannot be marked as fully assigned if no valid owner is recorded.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0009d:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:14 PM
+US-18: Record a customer callback,CSLT-31,10043,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:14 PM,09/Dec/26 3:56 PM,09/Dec/26 2:58 PM,,,0,"s a collections representative, I want to record an agreed callback date and next action against a customer account so that promised follow-ups are not forgotten.
+
+*Business value:* Prevents cases from remaining indefinitely in pending callback status and improves follow-up accountability.
+
+*Acceptance criteria:*
+
+* The representative can record a callback date.
+* The representative can record the next action required.
+* The callback is linked to the correct customer account.
+* The callback date cannot be in the past when creating a new callback, unless an authorised exception applies.
+* The callback is visible in the unified customer record.
+* The callback is recorded as pending until completed or otherwise resolved.
+* The representative is informed if required callback information is missing.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i00099:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:14 PM
+US-08: Update and record account status,CSLT-30,10042,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:13 PM,09/Dec/26 3:57 PM,09/Dec/26 2:56 PM,,,0,"s a collections representative, I want to update an account using an approved status so that the customer's current recovery position is accurately recorded.
+
+*Business value:* Creates consistent account records and supports reliable operational reporting.
+
+*Acceptance criteria:*
+
+* Representatives can select an approved status when updating an account.
+* The selected status is saved against the correct customer account.
+* The updated status is visible in the unified customer record.
+* The system records when the status was changed.
+* The system records which representative made the change.
+* Previous status changes remain traceable.
+* An account cannot be saved with an unapproved status.
+
+*Dependencies:* US-06, US-24, agreed status definitions.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0008x:,,,,10014,CSLT-2,Account visibility,To Do,09/Dec/26 1:13 PM
+US-07: Use standardised account status definitions,CSLT-29,10041,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:13 PM,09/Dec/26 3:57 PM,09/Dec/26 2:56 PM,,,0,"As a collections representative, I want to select from a consistent set of approved account statuses so that customer accounts are recorded consistently across the organisation.
+
+*Business value:* Improves data quality, reduces inconsistent status reporting and allows management to monitor recovery activity reliably.
+
+*Acceptance criteria:*
+
+* The portal provides an agreed list of standard account statuses.
+* Each status has an approved definition explaining when it should be used.
+* Representatives cannot create their own unapproved status labels.
+* The same status definitions are used consistently across customer records.
+* The status list is approved by Operations, Finance and relevant stakeholders.
+* Existing legacy statuses are mapped to the agreed standard statuses where possible.
+
+*Dependencies:* Agreement on status definitions, legacy data review, Finance and Operations approval.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0008s:,,,,10014,CSLT-2,Account visibility,To Do,09/Dec/26 1:13 PM
+US-24: Maintain reliable portal availability and data handling,CSLT-28,10040,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:09 PM,09/Dec/26 3:56 PM,09/Dec/26 3:11 PM,,,0,"As a customer or employee, I want the portal to remain reliable and display accurate information so that I can use it to manage debt recovery activity confidently.
+
+*Business value:* Supports consistent service delivery and reduces errors caused by unavailable or outdated information.
+
+*Acceptance criteria:*
+
+* The portal handles temporary data-source or payment-provider failures without displaying false success messages.
+* Customers are informed when account information cannot be retrieved.
+* Incomplete transactions are not represented as completed.
+* Data updates are handled according to agreed integration and refresh rules.
+* The organisation defines and tests availability and performance targets before release.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0008f:,,,,10019,CSLT-7,Non-functional requirements and messaging,To Do,09/Dec/26 1:09 PM
+US-23: Provide an accessible and usable portal,CSLT-27,10039,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:09 PM,09/Dec/26 3:56 PM,09/Dec/26 2:59 PM,,,0,"As a customer, I want the portal to be easy to understand and use so that I can access my account and take action without needing unnecessary assistance.
+
+*Business value:* Encourages self-service adoption and makes the service usable by customers with different needs and levels of digital confidence.
+
+*Acceptance criteria:*
+
+* Account information and payment instructions use clear language.
+* Forms identify mandatory fields.
+* Validation messages explain how to correct errors.
+* The customer can navigate between account overview, promise and payment journeys.
+* The portal is tested for accessibility against the organisation's agreed accessibility standard.
+* The main customer journeys are tested with representative users before release.
+
+*Dependencies:* Customer journey design, approved content, accessibility requirements, customer usability testing.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i00089:,,,,10019,CSLT-7,Non-functional requirements and messaging,To Do,09/Dec/26 1:09 PM
+US-22: Provide clear customer confirmations and error messages,CSLT-26,10038,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:07 PM,09/Dec/26 3:56 PM,09/Dec/26 2:59 PM,,,0,"As a customer, I want clear messages when I submit a promise or make a payment so that I understand whether my action was successful and what happens next.
+
+*Business value:* Reduces confusion, repeat contact and uncertainty about account activity.
+
+*Acceptance criteria:*
+
+* Successful promise submissions display a confirmation reference and the submitted details.
+* Successful payments display the confirmed payment outcome and transaction reference.
+* Failed or pending payments display an accurate explanation and appropriate next step.
+* Validation errors identify what information needs correcting.
+* Messages use approved, understandable customer-facing language.
+* Messages do not claim a payment has succeeded before confirmation is received.
+
+*Dependencies:* US-07, US-09, US-10, approved customer messaging.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0007v:,,,,10019,CSLT-7,Non-functional requirements and messaging,To Do,09/Dec/26 1:07 PM
+US-21: View management performance dashboard,CSLT-24,10036,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:06 PM,09/Dec/26 3:56 PM,09/Dec/26 2:58 PM,,,0,"As a team leader, I want to view callback performance and account data-quality measures so that I can identify operational problems and monitor process improvements.
+
+*Business value:* Improves management visibility and supports evidence-based operational decisions.
+
+*Acceptance criteria:*
+
+* The dashboard displays the number of overdue callbacks.
+* The dashboard displays callbacks completed on time.
+* The dashboard displays missing mandatory account information.
+* The dashboard displays use of standardised account statuses.
+* Measures use agreed definitions and reporting periods.
+* The dashboard is available only to authorised users.
+* Where data is unavailable, the dashboard identifies the limitation rather than displaying misleading results.
+
+*Dependencies:* US-06, callback management, standard status definitions, agreed reporting measures.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i00079:,,,,10018,CSLT-6,Reporting and audit trail,To Do,09/Dec/26 1:06 PM
+US-17: Review and reassign overdue callbacks,CSLT-23,10035,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Medium,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:06 PM,09/Dec/26 2:58 PM,09/Dec/26 2:58 PM,,,0,"s a team leader, I want to review overdue callbacks and reassign them where necessary so that customer follow-ups are not left unresolved.
+
+*Business value:* Improves accountability and reduces cases becoming stuck in pending callback status.
+
+*Acceptance criteria:*
+
+* The team leader can view callbacks that have passed their due date.
+* Each overdue callback displays its assigned owner and due date.
+* The team leader can reassign a callback to another authorised representative.
+* The new owner is recorded.
+* The reassignment is visible in the customer record.
+* The overdue callback remains identifiable until the required follow-up is completed and recorded.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i00071:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:06 PM
+US-16: Escalate suspected fraud or complex cases,CSLT-22,10034,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Low,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:05 PM,09/Dec/26 3:55 PM,09/Dec/26 2:58 PM,,,0,"As a collections representative, I want to refer suspected fraud or complex cases to the appropriate team so that they receive the required human review.
+
+*Business value:* Ensures sensitive or complex cases are reviewed appropriately rather than handled through standard recovery activity.
+
+*Acceptance criteria:*
+
+* The representative can identify and record a suspected fraud or complex-case concern.
+* The concern is referred to the designated team leader, Compliance or specialist team according to agreed rules.
+* The referral includes the relevant account reference and recorded case information.
+* The referral status and outcome are recorded.
+* The representative can see whether further action is required.
+* No automated decision is made about the customer's circumstances or recovery treatment.
+
+*Dependencies:* US-03, escalation rules, Compliance approval, specialist team responsibilities.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i00070:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:05 PM
+US-15: Identify and refer vulnerable customers,CSLT-21,10033,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Low,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:05 PM,09/Dec/26 3:55 PM,09/Dec/26 3:50 PM,,,0,"As a collections representative, I want to flag a customer who may need additional support so that their circumstances can be reviewed by an appropriate person.
+
+*Business value:* Supports fair and appropriate treatment of vulnerable customers.
+
+*Acceptance criteria:*
+
+* The representative can record a vulnerability concern using approved categories or indicators.
+* The concern is visible to authorised staff.
+* The representative can refer the case for manual review by the designated team.
+* The referral and its outcome are recorded.
+* The case is not automatically assigned a recovery action based solely on a vulnerability flag.
+* Access to sensitive vulnerability information is restricted according to approved permissions.
+
+*Dependencies:* US-03, approved vulnerability policy, manual referral process.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0006r:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:05 PM
+US-14: Handle unsuccessful customer contact,CSLT-20,10032,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Low,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:05 PM,09/Dec/26 3:55 PM,09/Dec/26 2:58 PM,,,0,"As a collections representative, I want to record unsuccessful contact attempts and the next action so that cases are not left without a clear follow-up.
+
+*Business value:* Improves contact history and reduces the risk of cases being overlooked.
+
+*Acceptance criteria:*
+
+* The representative can record an unsuccessful contact attempt.
+* The contact outcome is recorded using an agreed standard status.
+* The representative can record the next action.
+* Where a callback is required, a callback date and owner are recorded.
+* The updated action is visible in the unified customer record.
+* The process does not treat an unsuccessful contact as a customer promise or completed payment.
+
+*Dependencies:* US-06, standard status definitions, callback management rules.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0006p:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:05 PM
+US-13: Handle failed customer verification,CSLT-19,10031,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Low,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:04 PM,09/Dec/26 3:55 PM,09/Dec/26 2:58 PM,,,0,"As a collections representative, I want failed customer verification attempts to be recorded so that account information remains protected and unresolved cases can be handled safely.
+
+*Business value:* Prevents unauthorised access and provides a traceable process for verification problems.
+
+*Acceptance criteria:*
+
+* Failed verification attempts are recorded against the relevant interaction.
+* Sensitive account information is not disclosed before successful verification.
+* The representative can see that verification was unsuccessful.
+* The case can be directed to the agreed alternative verification or contact process.
+* The outcome and next action are recorded.
+
+*Dependencies:* US-02, agent-facing customer record, verification policy.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0006f:,,,,10017,CSLT-5,Routing and exception handling,To Do,09/Dec/26 1:04 PM
+US-12: Reconcile online payments,CSLT-18,10030,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Medium,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:04 PM,09/Dec/26 2:58 PM,09/Dec/26 2:58 PM,,,0,"As a Finance user, I want online payment transactions matched to the correct customer accounts so that account balances and payment records remain accurate.
+
+*Business value:* Reduces payment allocation errors and supports accurate financial reporting.
+
+*Acceptance criteria:*
+
+* Confirmed payment transactions can be matched using a unique transaction reference and account reference.
+* Successfully matched payments are recorded against the correct account.
+* Failed and pending transactions are not treated as completed payments.
+* Unmatched or duplicated transactions are flagged for investigation.
+* Reconciliation results are available to authorised Finance users.
+* The system retains the transaction outcome and reconciliation status.
+
+*Dependencies:* US-09, US-10, payment provider integration, Finance-approved reconciliation rules.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0006c:,,,,10016,CSLT-4,Promise-to-pay and payment journey,To Do,09/Dec/26 1:04 PM
+US-11: Make a one-off online payment,CSLT-16,10028,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:03 PM,09/Dec/26 3:56 PM,09/Dec/26 2:55 PM,,,0,"As a customer, I want to make a one-off payment online so that I can pay my outstanding debt without contacting a representative.
+
+*Business value:* Provides a convenient self-service resolution route and supports debt recovery.
+
+*Acceptance criteria:*
+
+* The customer can enter or select a payment amount within the agreed permitted limits.
+* The payment is associated with the correct customer account.
+* The payment is processed through the approved secure payment provider.
+* The customer is informed whether the payment succeeded, failed or remains pending.
+* A failed or pending payment is not recorded as a completed payment.
+* Sensitive payment details are handled in accordance with approved security requirements.
+* The customer can return to the account overview after the payment journey.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0005x:,,,,10016,CSLT-4,Promise-to-pay and payment journey,To Do,09/Dec/26 1:03 PM
+US-10: Record customer promise in agent portal,CSLT-15,10027,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:03 PM,09/Dec/26 3:56 PM,09/Dec/26 2:57 PM,,,0,"As a collections representative, I want customer-submitted promises to appear on the relevant account record so that I can see what the customer has committed to pay.
+
+*Business value:* Prevents customer promises from being missed and reduces unnecessary follow-up contact.
+
+*Acceptance criteria:*
+
+* A successfully submitted promise appears against the correct customer account.
+* The record includes the promised amount and intended payment date.
+* The record includes the date and time the promise was submitted.
+* The promise is distinguishable from a completed payment.
+* The account status is updated according to agreed status rules.
+* The representative can identify promises that are due or overdue.
+
+*Dependencies:* US-06, US-07, standard status definitions.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0005l:,,,,10016,CSLT-4,Promise-to-pay and payment journey,To Do,09/Dec/26 1:03 PM
+US-09: Submit a promise to pay,CSLT-14,10026,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 1:02 PM,09/Dec/26 3:56 PM,09/Dec/26 2:56 PM,,,0,"As a customer, I want to submit the amount I intend to pay and the date I intend to pay it so that the organisation knows how I plan to resolve my debt.
+
+*Business value:* Makes it easier for customers to communicate their intentions and gives representatives visibility of expected payments.
+
+*Acceptance criteria:*
+
+* The customer can enter a promised payment amount.
+* The customer can enter an intended payment date.
+* The amount must be greater than zero and cannot exceed the agreed permitted limit.
+* The date must comply with the agreed date-validation rules.
+* The promise is linked to the correct customer account.
+* The customer can review the details before submitting.
+* A successful submission displays a confirmation reference.
+* An unsuccessful submission displays a clear error and does not create a misleading confirmation.
+
+*Dependencies:* US-01, US-02, US-04, agreed promise validation rules.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0005g:,,,,10016,CSLT-4,Promise-to-pay and payment journey,To Do,09/Dec/26 1:02 PM
+US-06: View unified customer record,CSLT-13,10025,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 12:59 PM,09/Dec/26 3:57 PM,09/Dec/26 1:31 PM,,,0,"As a collections representative, I want to view a unified customer record containing account information and contact history so that I can manage the account without checking multiple systems.
+
+*Business value:* Reduces repeated checking, duplicated administration and unnecessary customer contact.
+
+*Acceptance criteria:*
+
+* The record displays the customer identity and account reference.
+* The record displays available account information and current status.
+* Previous contact attempts and recorded actions are visible.
+* Recorded promises to pay and payment information are visible.
+* The record identifies missing mandatory information.
+* The representative can identify the latest recorded action and next agreed action.
+* The record displays information for the correct customer and account.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i00053:,,,,10014,CSLT-2,Account visibility,To Do,09/Dec/26 12:59 PM
+US-05: View payment options,CSLT-12,10024,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 12:59 PM,09/Dec/26 3:57 PM,09/Dec/26 1:31 PM,,,0," As a customer, I want to see the payment options available to me so that I can choose how to resolve my outstanding balance.
+
+*Business value:* Makes the resolution process clearer and encourages customers to take action.
+
+*Acceptance criteria:*
+
+* The portal displays payment methods approved by Finance and Compliance.
+* The portal explains how to make a one-off payment.
+* The portal explains how to submit a promise to pay.
+* Payment instructions are clear and consistent with approved organisational wording.
+* Unavailable payment methods are not presented as available.
+* The customer can proceed to the relevant payment or promise journey.
+
+*Dependencies:* US-04, approved payment methods, Finance and Compliance approval.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0004x:,,,,10014,CSLT-2,Account visibility,To Do,09/Dec/26 12:59 PM
+US-04: View customer account overview,CSLT-11,10023,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 12:58 PM,09/Dec/26 3:57 PM,09/Dec/26 1:31 PM,,,0,"As a customer, I want to view my outstanding account balance and account reference so that I understand what I owe.
+
+*Business value:* Gives customers clear information and helps them make informed decisions about resolving their debt.
+
+*Acceptance criteria:*
+
+* The portal displays the customer's account reference.
+* The portal displays the latest available outstanding balance.
+* The balance is associated with the correct customer account.
+* The displayed balance includes an identifiable last-updated date or timestamp.
+* If account information cannot be retrieved, the customer sees a clear message rather than an assumed or incorrect balance.
+* Customers cannot view another customer's account.
+
+*Dependencies:* US-01, US-02, legacy account data integration.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0004j:,,,,10014,CSLT-2,Account visibility,To Do,09/Dec/26 12:58 PM
+US-03: Authorised staff access and permissions,CSLT-10,10022,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 12:55 PM,09/Dec/26 3:55 PM,09/Dec/26 1:30 PM,,,0,"As an authorised employee, I want access to be controlled by my role so that I can only view and manage information relevant to my responsibilities.
+
+*Business value:* Protects customer data and supports appropriate internal access.
+
+*Acceptance criteria:*
+
+* Representatives can access accounts they are authorised to manage.
+* Team leaders can access accounts within their agreed management responsibility.
+* Finance and Compliance users receive only explicitly approved access.
+* Unauthorised users cannot access restricted account information or functions.
+* Access restrictions are applied consistently across customer records and reporting.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0004c:,,,,10013,CSLT-1,Access and verification,To Do,09/Dec/26 12:55 PM
+US-02: Verify customer identity against account,CSLT-9,10021,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 12:54 PM,09/Dec/26 3:54 PM,09/Dec/26 1:30 PM,,,0,"*User story:* As a customer, I want my identity checked against my account details so that only the correct person can access my account.
+
+*Business value:* Prevents unauthorised access and protects customer data.
+
+*Acceptance criteria:*
+
+* The system verifies the customer's identity against the agreed account information.
+* A customer cannot access an account if verification fails.
+* Failed verification displays an appropriate message without exposing sensitive account information.
+* Failed attempts are recorded for audit purposes.
+* Customers who cannot complete verification are directed to an alternative contact route.
+
+*Dependencies:* US-01, customer identity data, agreed verification rules.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0003x:,,,,10013,CSLT-1,Access and verification,To Do,09/Dec/26 12:54 PM
+US-01: Secure customer login,CSLT-8,10020,Story,To Do,CSLT,c27-samah-legacy-trust,software,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,Highest,,,,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,09/Dec/26 12:51 PM,09/Dec/26 3:54 PM,09/Dec/26 3:52 PM,,,0,"*User story:* As a customer, I want to securely log in to the customer portal so that I can access my own debt account information.
+
+*Business value:* Protects customer information and enables secure self-service.
+
+*Acceptance criteria:*
+
+* Customers can access the portal using the agreed authentication method.
+* Customers must provide valid login credentials before accessing account information.
+* Invalid credentials do not grant access.
+* Repeated unsuccessful login attempts are handled according to the agreed security policy.
+* Customers receive a clear message when login fails.
+* Customers can securely end their session.
+
+*Dependencies:* Authentication provider, customer account identifiers, security requirements.
+
+*Notes / assumptions:* Password recovery and multi-factor authentication requirements need confirmation with the security team.",,Samah Sharif,712020:edadbf82-2c72-4a26-b41c-b4e80084a820,,,,,,,,,{},,0|i0003p:,,,,10013,CSLT-1,Access and verification,To Do,09/Dec/26 12:51 PM
